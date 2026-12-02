@@ -1,0 +1,556 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Golden Ticket Inflow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap">
+<style>
+/* Layout: Christmas night meets the Inflow storefront. Night sections (hero, prizes) carry the campaign:
+   Santa photo, gold foil, and the ticket's own pinked edges and ruled lines as the recurring shape.
+   Light sections keep the store grammar: square CTAs, flat cards, 4px radius, purple as the UI colour.
+   Single deliberate look: every colour set explicitly. */
+:root {
+  /* Inflow design system */
+  --brand: #7c030a;          /* campaign red, replaces inflow-purple on this page */
+  --brand-hover: #640208;
+  --brand-90: rgba(124, 3, 10, .9);
+  --ink: #333333;
+  --ink-body: #585858;
+  --ink-muted: #6b6b6b;
+  --surface: #ffffff;
+  --card: #fafafa;
+  --sunken: #f5f5f5;
+  --hairline: rgba(0, 0, 0, .05);
+  --border: #e5e5e5;
+  /* Campaign */
+  --night: #15100c;
+  --night-2: #221a14;
+  --gold: #e8b23a;
+  --gold-text: #f2c75c;
+  --foil: linear-gradient(112deg, #b98512 0%, #f6d77a 18%, #d9a425 36%, #fde7a3 52%, #c9921a 70%, #f1c654 88%, #c08a15 100%);
+  --foil-ink: #1c1710;
+  --on-dark: #ffffff;
+  --on-dark-muted: #ddd6cc;
+
+  --font-core: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-brand: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-prose: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --gutter: max(16px, min(56px, 4vw));
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); color: var(--ink-body); font-family: var(--font-core); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--gold); }
+
+.wrap {
+  width: 100%; max-width: 1440px; margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+/* The ticket: gold foil with pinked left and right edges, as on the printed Golden Ticket */
+.ticket {
+  --z: 9px;
+  background: var(--foil);
+  color: var(--foil-ink);
+  -webkit-mask:
+    conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% calc(var(--z) * 2) repeat-y,
+    conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% calc(var(--z) * 2) repeat-y;
+  mask:
+    conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% calc(var(--z) * 2) repeat-y,
+    conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% calc(var(--z) * 2) repeat-y;
+}
+.ticket .rule { height: 1px; background: rgba(28, 23, 16, .55); }
+.foil-text { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: var(--gold-text); -webkit-text-fill-color: transparent; }
+
+/* Text roles */
+.eyebrow { font: 600 11.2px/16.8px var(--font-core); letter-spacing: 2.24px; text-transform: uppercase; margin: 0; }
+.h2 { font: 600 clamp(26px, 3.2vw, 40px)/1.08 var(--font-core); color: var(--ink); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.lead { font: 400 17px/26px var(--font-prose); color: var(--ink-body); margin: 0; max-width: 56ch; }
+.section-head { display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
+
+/* Square CTAs */
+.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 38.4px; border: 0; border-radius: 0; text-decoration: none; cursor: pointer;
+  font: 700 12px/1 var(--font-core); letter-spacing: 2.394px; text-transform: uppercase; white-space: nowrap;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease), box-shadow 120ms var(--ease), filter 120ms var(--ease);
+}
+.cta:active { opacity: .9; }
+.cta-foil { background: var(--foil); color: var(--foil-ink); }
+.cta-foil:hover { filter: brightness(1.08); }
+.cta-brand { background: var(--brand); color: var(--on-dark); }
+.cta-brand:hover { background: var(--brand-hover); }
+.cta-light { background: var(--surface); color: var(--brand); }
+.cta-light:hover { background: var(--sunken); }
+.cta-ghost-light { background: rgba(0, 0, 0, .15); color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--on-dark); }
+.cta-ghost-light:hover { background: var(--on-dark); color: var(--ink); }
+.cta-ghost-ink { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.cta-ghost-ink:hover { background: var(--ink); color: var(--on-dark); }
+
+/* Top bar */
+.topbar { background: var(--night); color: var(--on-dark); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.topbar .wrap { min-height: 40px; display: flex; align-items: center; justify-content: center; text-align: center; padding-block: 10px; }
+.topbar p { margin: 0; font: 600 14px/1.3 var(--font-brand); }
+
+/* Hero */
+.hero { position: relative; background: var(--night); color: var(--on-dark); isolation: isolate; }
+.hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(21, 16, 12, .55) 0%, rgba(21, 16, 12, 0) 22%),
+    linear-gradient(270deg, rgba(21, 16, 12, .94) 0%, rgba(21, 16, 12, .82) 30%, rgba(21, 16, 12, .2) 56%, rgba(21, 16, 12, 0) 70%),
+    linear-gradient(0deg, rgba(21, 16, 12, .7) 0%, rgba(21, 16, 12, 0) 26%);
+}
+.nav .wrap { height: 88px; display: flex; align-items: center; gap: 24px; }
+.nav img { width: 84px; height: auto; }
+.nav nav { margin-left: auto; display: flex; align-items: center; gap: 33px; }
+.nav a.link { font: 500 15px/1 var(--font-core); color: var(--on-dark); text-decoration: none; }
+.nav a.link:hover { color: var(--gold-text); }
+.nav .cta { padding: 12px 22px; }
+.hero-body .wrap { min-height: clamp(560px, 50vw, 760px); display: flex; justify-content: flex-end; align-items: center; padding-block: 24px 72px; }
+.hero-copy { width: min(560px, 100%); display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.hero .eyebrow { color: var(--gold-text); }
+.hero h1 { margin: 0; font: 500 clamp(36px, 4.6vw, 64px)/1.02 var(--font-core); letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.hero h1 .foil-text { font-weight: 800; letter-spacing: -0.02em; text-shadow: none; }
+.hero .sub { margin: 0; font: 400 18px/27px var(--font-prose); color: var(--on-dark-muted); max-width: 44ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.countdown { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.countdown .label { margin: 0; font: 600 12px/1 var(--font-core); letter-spacing: 2.24px; text-transform: uppercase; color: var(--on-dark-muted); }
+.countdown .units { display: flex; gap: 6px; }
+.countdown .unit { --z: 5px; min-width: 78px; padding: 12px 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.countdown .num { font: 700 30px/1 var(--font-core); font-variant-numeric: tabular-nums; }
+.countdown .cap { font: 600 10px/1 var(--font-core); letter-spacing: 1.4px; text-transform: uppercase; }
+.countdown .ended { margin: 0; font: 500 18px/1.3 var(--font-core); color: var(--on-dark); }
+
+/* Foil marquee */
+.marquee { background: var(--foil); color: var(--foil-ink); overflow: hidden; border-block: 1px solid rgba(28, 23, 16, .35); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee span { padding: 14px 0; font: 700 13px/1 var(--font-core); letter-spacing: 3px; text-transform: uppercase; white-space: nowrap; }
+.marquee i { font-style: normal; padding-inline: 22px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Benefits */
+.benefits { background: var(--surface); }
+.benefits ul { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 24px 0; }
+.benefits li { background: #f4f3f7; border-radius: 4px; min-height: 88px; padding: 18px 22px; display: flex; align-items: center; justify-content: center; gap: 14px; font: 400 15px/1.4 var(--font-core); color: var(--ink); }
+#como-funciona > .wrap { padding-top: clamp(56px, 6vw, 88px); }
+.benefits li span { min-width: 0; }
+.benefits b { font-weight: 700; }
+.benefits svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; flex-direction: column; gap: 48px; }
+
+/* How it works: three steps, each with its picture */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.step { display: flex; flex-direction: column; background: var(--card); border-radius: 4px; overflow: hidden; }
+.step-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--night); }
+.step-photo img { width: 100%; height: 100%; object-fit: cover; }
+.step-photo.on-night { display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #3a2a17 0%, var(--night) 70%); }
+.step-photo.on-night img { width: 92%; height: auto; object-fit: contain; }
+.step-num { --z: 5px; position: absolute; left: 16px; top: 16px; padding: 8px 16px; font: 700 13px/1 var(--font-core); letter-spacing: 2px; text-transform: uppercase; }
+.step-body { padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 8px; }
+.step h3 { margin: 0; font: 600 20px/1.2 var(--font-core); color: var(--brand); }
+.step p { margin: 0; font: 400 16px/24px var(--font-prose); color: var(--ink-body); }
+
+/* Prizes: the night section, scattered tickets */
+.prizes { position: relative; background: var(--night); color: var(--on-dark); overflow: hidden; isolation: isolate; }
+.prizes-bg { position: absolute; inset: -40px; z-index: -1; background: url("img/banner-natal.webp") 70% 50% / cover no-repeat; filter: blur(14px) brightness(.32) saturate(1.2); }
+.prizes .h2 { color: var(--on-dark); }
+.prizes .eyebrow { color: var(--gold-text); }
+.prizes .lead { color: var(--on-dark-muted); }
+/* Prize tickets: the printed Golden Ticket layout (rules, offer line, GOLDEN TICKET, VOCÊ GANHOU, prize, footer).
+   Only the grand prize is gold foil; the others are the paper version of the same ticket. */
+.prize-stack { display: flex; flex-direction: column; align-items: center; gap: 64px; }
+.grand-block { width: min(100%, 980px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.grand-tag { --z: 5px; padding: 9px 20px; font: 700 12px/1 var(--font-core); letter-spacing: 2.4px; text-transform: uppercase; }
+.shadow { width: 100%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); }
+.gt { --z: 10px; display: flex; flex-direction: column; text-align: center; padding: clamp(22px, 3.4vw, 40px) clamp(30px, 5.4vw, 64px); }
+.gt p { margin: 0; }
+.gt .rule { height: 1.5px; background: currentColor; opacity: .85; }
+.gt .offer { font: 500 clamp(11px, 1.35vw, 19px)/1.2 var(--font-core); text-transform: uppercase; padding: 14px 0 4px; }
+.gt .title { font: 500 clamp(30px, 7.4vw, 100px)/.92 var(--font-core); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; padding-bottom: 14px; }
+.gt .won { font: 800 clamp(12px, 1.35vw, 18px)/1 var(--font-core); text-transform: uppercase; padding-top: 18px; }
+.gt .what { font: 500 clamp(15px, 2.1vw, 30px)/1.15 var(--font-core); text-transform: uppercase; padding: 6px 0 18px; text-wrap: balance; }
+.gt .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; text-align: left; padding-top: 18px; }
+.gt .foot b { display: block; font: 700 15px/1.35 var(--font-prose); }
+.gt .foot .desc { font: 400 14px/1.45 var(--font-prose); max-width: 60ch; }
+.gt .club { display: flex; flex-direction: column; gap: 12px; font: 400 15px/1.25 var(--font-core); }
+.gt .club img { width: 72px; height: auto; }
+.grand { transform: rotate(-1.5deg); }
+.paper-row { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ticket.paper { background: #fbfaf6; color: #111111; }
+.paper { --z: 7px; padding: 22px 26px; transition: transform 200ms var(--ease); }
+.paper .offer { font-size: 10.5px; padding-top: 10px; }
+.paper .title { font-size: clamp(26px, 2.9vw, 42px); padding-bottom: 10px; }
+.paper .won { font-size: 11px; padding-top: 12px; }
+.paper .what { font-size: clamp(15px, 1.3vw, 18px); padding-bottom: 12px; }
+.paper .foot { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 14px; }
+.paper .foot b { font-size: 14px; }
+.paper .foot .desc { font-size: 13px; }
+.paper .club { flex-direction: row; justify-content: space-between; align-items: center; font-size: 13px; }
+.paper .club img { width: 56px; }
+.paper-row .shadow:nth-child(1) .paper { transform: rotate(-1.2deg); }
+.paper-row .shadow:nth-child(2) .paper { transform: rotate(.8deg) translateY(10px); }
+.paper-row .shadow:nth-child(3) .paper { transform: rotate(-.6deg); }
+.paper-row .shadow:hover .paper { transform: rotate(0deg) translateY(-4px); }
+.prizes .note { margin: 0; font: 400 13px/1.5 var(--font-core); color: var(--on-dark-muted); text-align: center; }
+
+/* Products */
+.rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.product { background: var(--card); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; }
+.product .photo { position: relative; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: var(--sunken); }
+.product .photo img { width: 100%; height: 100%; object-fit: cover; }
+.product .ribbon { position: absolute; left: 0; right: 0; top: 0; background: var(--brand-90); color: var(--on-dark); font: 400 13px/1 var(--font-core); text-align: center; padding: 10px 8px; }
+.product .chance { --z: 4px; position: absolute; left: 12px; top: 46px; padding: 7px 14px; font: 700 10.5px/1 var(--font-core); letter-spacing: 1.4px; text-transform: uppercase; }
+.product .reveal { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(47, 47, 47, .9); box-shadow: inset 0 0 0 1px #fff; color: var(--on-dark); font: 700 12px/1 var(--font-core); letter-spacing: 2.394px; text-transform: uppercase; text-align: center; padding: 14.4px 8px; opacity: 0; transition: opacity 200ms var(--ease); }
+.product:hover .reveal, .product:focus-visible .reveal { opacity: 1; }
+.product .info { padding: 16px; }
+.product h3 { margin: 0; font: 700 17px/1.3 var(--font-core); color: var(--ink); }
+@media (hover: none) { .product .reveal { opacity: 1; } }
+
+/* Group band */
+.group { position: relative; background: var(--night); color: var(--on-dark); overflow: hidden; isolation: isolate; }
+.group .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 32px; align-items: center; padding-block: 24px; }
+.group-copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-block: 40px; min-width: 0; }
+.group .eyebrow { color: var(--gold-text); }
+.group h2 { margin: 0; font: 500 clamp(28px, 3.6vw, 44px)/1.08 var(--font-core); text-wrap: balance; }
+.group p { margin: 0; font: 400 17px/26px var(--font-prose); color: rgba(255, 255, 255, .92); max-width: 46ch; }
+.group-art img { width: 100%; max-width: 520px; margin-inline: auto; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .35)); }
+
+/* FAQ */
+.faq { max-width: 1042px; width: 100%; margin-inline: auto; display: flex; flex-direction: column; gap: 8px; }
+.faq details { background: var(--sunken); border-radius: 16px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 24px; font: 500 16px/1.35 var(--font-core); letter-spacing: -0.4px; color: #0d0d0d; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg) translateY(-3px); flex-shrink: 0; transition: transform 200ms var(--ease); }
+.faq details[open] summary::after { transform: rotate(225deg) translateY(-1px); }
+.faq details p { margin: 0; padding: 0 24px 22px; font: 400 16px/24px var(--font-prose); color: var(--ink-body); max-width: 70ch; }
+
+/* Footer */
+.footer { background: var(--night); color: var(--on-dark-muted); }
+.footer .wrap { padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer img { width: 88px; height: auto; }
+.footer p { margin: 0; font: 400 13px/1.6 var(--font-core); }
+.footer b { color: var(--on-dark); }
+
+@media (max-width: 1080px) {
+  .paper-row { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 28px; }
+  .paper-row .shadow:nth-child(2) .paper { transform: rotate(.8deg); }
+}
+@media (max-width: 900px) {
+  .hero-photo { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 10; }
+  .hero-photo img { object-position: 38% 50%; }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(21, 16, 12, .6) 0%, rgba(21, 16, 12, 0) 30%, rgba(21, 16, 12, 0) 70%, var(--night) 100%); }
+  .nav { position: absolute; left: 0; right: 0; top: 0; }
+  .hero-body .wrap { min-height: 0; justify-content: flex-start; padding-block: 8px 56px; }
+  .nav a.link { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
+  .step-photo { aspect-ratio: auto; min-height: 190px; }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefits ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 16px 0; }
+  .benefits li { justify-content: flex-start; }
+  .group .wrap { grid-template-columns: minmax(0, 1fr); }
+  .group-copy { padding-block: 32px 0; }
+  .group-art img { max-width: 360px; }
+}
+@media (max-width: 560px) {
+  .nav .cta { padding: 11px 14px; letter-spacing: 1.4px; }
+  .nav img { width: 68px; }
+  .countdown .units { width: 100%; }
+  .countdown .unit { min-width: 0; flex: 1; padding-inline: 8px; }
+  .countdown .num { font-size: 24px; }
+  .hero-actions .cta { flex: 1 1 100%; }
+  .benefits li { font-size: 12.5px; line-height: 1.4; padding: 12px; gap: 10px; min-height: 64px; }
+  .benefits svg { width: 18px; height: 18px; }
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .step-photo { aspect-ratio: 16 / 11; min-height: 0; }
+  .step-photo.on-night img { width: 72%; }
+  .rail { gap: 12px; }
+  .product .info { padding: 10px; }
+  .product h3 { font-size: 14px; }
+  .product .ribbon { font-size: 11px; padding: 8px 4px; }
+  .product .chance { left: 8px; top: 36px; padding: 6px 10px; font-size: 9px; letter-spacing: 1px; }
+  .product .reveal { left: 8px; right: 8px; bottom: 8px; letter-spacing: 1.4px; font-size: 11px; }
+  .grand { transform: none; }
+  .gt .foot { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .gt .club { flex-direction: row; justify-content: space-between; align-items: center; }
+  .paper-row .shadow .paper { transform: none; }
+  .group .cta { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .marquee-track { animation: none; }
+}
+</style>
+
+<div class="topbar dark">
+  <div class="wrap"><p><span class="foil-text">Golden Ticket</span> de 14 a 25 de dezembro | Frete grátis para Sul e Sudeste</p></div>
+</div>
+
+<header class="hero dark" aria-labelledby="hero-title">
+  <div class="hero-photo">
+    <img src="img/papai-noel-ticket.webp" alt="Papai Noel segurando o Golden Ticket da Inflow ao lado de uma caixa da Inflow e da árvore de Natal" width="2000" height="1116">
+  </div>
+  <div class="nav">
+    <div class="wrap">
+      <a href="https://www.inflowsofa.com.br" aria-label="Inflow, ir para a loja"><img src="img/inflow-wordmark-branco.svg" alt="Inflow" width="84" height="59"></a>
+      <nav aria-label="Navegação da campanha">
+        <a class="link" href="#como-funciona">Como funciona</a>
+        <a class="link" href="#premios">Prêmios</a>
+        <a class="link" href="#produtos">Produtos</a>
+        <a class="cta cta-foil js-grupo" href="#grupo">Entrar no grupo</a>
+      </nav>
+    </div>
+  </div>
+  <div class="hero-body">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Inflow Sofá orgulhosamente te oferece</p>
+        <h1 id="hero-title">Tem <span class="foil-text">Golden Ticket</span> escondido nas caixas de dezembro.</h1>
+        <p class="sub">Compre seu sofá e concorra a uma surpresa direto na sua entrega. O grande prêmio é um dia na fantástica fábrica da inflow.</p>
+        <div class="hero-actions">
+          <a class="cta cta-foil" href="#produtos">Quero concorrer</a>
+          <a class="cta cta-ghost-light" href="#como-funciona">Como funciona</a>
+        </div>
+        <div class="countdown" aria-live="polite">
+          <p class="label" id="cd-label">A campanha começa em</p>
+          <div class="units" id="cd-units">
+            <div class="unit ticket"><span class="num" id="cd-d">00</span><span class="cap">dias</span></div>
+            <div class="unit ticket"><span class="num" id="cd-h">00</span><span class="cap">horas</span></div>
+            <div class="unit ticket"><span class="num" id="cd-m">00</span><span class="cap">min</span></div>
+            <div class="unit ticket"><span class="num" id="cd-s">00</span><span class="cap">seg</span></div>
+          </div>
+          <p class="ended" id="cd-ended" hidden>A campanha Golden Ticket terminou. Obrigado por participar!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Golden Ticket<i>✦</i>Compre e concorra<i>✦</i>Surpresa direto na sua entrega<i>✦</i>Visita à fantástica fábrica Inflow<i>✦</i>14 a 25 de dezembro<i>✦</i>Golden Ticket<i>✦</i>Compre e concorra<i>✦</i>Surpresa direto na sua entrega<i>✦</i>Visita à fantástica fábrica Inflow<i>✦</i>14 a 25 de dezembro<i>✦</i></span>
+    <span>Golden Ticket<i>✦</i>Compre e concorra<i>✦</i>Surpresa direto na sua entrega<i>✦</i>Visita à fantástica fábrica Inflow<i>✦</i>14 a 25 de dezembro<i>✦</i>Golden Ticket<i>✦</i>Compre e concorra<i>✦</i>Surpresa direto na sua entrega<i>✦</i>Visita à fantástica fábrica Inflow<i>✦</i>14 a 25 de dezembro<i>✦</i></span>
+  </div>
+</div>
+
+<main>
+  <div class="benefits">
+    <ul class="wrap" aria-label="Por que comprar na Inflow">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4.5v3.6h3.6"/><path d="M12 8v4.2l2.6 1.6"/></svg>
+        <span>Entrega <b>rápida</b> |<br>Tecnologia <b>FlowTech®</b></span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>
+        <span>Frete <b>grátis</b> para<br><b>Sul e Sudeste</b></span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.3-2.9 7.8-7 9.3-4.1-1.5-7-5-7-9.3V5.8z"/><path d="M9 12l2.2 2.2L15.3 10"/></svg>
+        <span>Compra <b>segura</b> |<br>Direto da <b>Fábrica</b></span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M6.5 14.5h4"/></svg>
+        <span><b>Parcele</b> em até 10x |<br><b>10% OFF</b> no PIX</span>
+      </li>
+    </ul>
+  </div>
+
+  <section class="block" id="como-funciona" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" style="color: var(--brand)">Como funciona</p>
+        <h2 class="h2" id="how-title">Você compra. A surpresa vem na caixa.</h2>
+        <p class="lead">Sem cadastro, sem cupom, sem sorteio online. É só abrir a caixa do seu pedido.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-photo"><img src="img/natal-montando-modular.jpg" alt="Homem encaixando um módulo do sofá Inflow branco numa sala decorada para o Natal" loading="lazy" style="object-position: 50% 55%"><span class="step-num ticket">Passo 1</span></div>
+          <div class="step-body"><h3>Faça seu pedido em dezembro</h3><p>Escolha o seu sofá, sofá cama ou poltrona e finalize a compra. Todo pedido de dezembro participa automaticamente: sem cadastro, sem cupom e sem custo extra.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-photo"><img src="img/natal-casal-caixa.jpg" alt="Casal no sofá Inflow branco ao lado da caixa da Inflow, entre árvores de Natal" loading="lazy" style="object-position: 55% 45%"><span class="step-num ticket">Passo 2</span></div>
+          <div class="step-body"><h3>Abra a caixa com atenção</h3><p>Seu sofá chega pronto, direto na caixa. Os Golden Tickets estão escondidos dentro de algumas delas, então confira tudo antes de guardar a embalagem.</p></div>
+        </li>
+        <li class="step">
+          <div class="step-photo"><img src="img/ticket-bokeh-2.webp" alt="O Golden Ticket dourado da Inflow com o texto: compre e concorra a uma surpresa direto na sua entrega" loading="lazy"><span class="step-num ticket">Passo 3</span></div>
+          <div class="step-body"><h3>Achou? Siga o ticket</h3><p>Cada ticket diz qual é o seu prêmio e traz o passo a passo para resgatar. Pode ser frete grátis, R$ 300 em produtos, um kit de almofadas ou a visita à fantástica fábrica inflow.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block prizes dark" id="premios" aria-labelledby="prizes-title">
+    <div class="prizes-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Prêmios</p>
+        <h2 class="h2" id="prizes-title">O que pode estar no seu ticket</h2>
+        <p class="lead">Cada Golden Ticket traz um prêmio. O maior deles abre as portas da nossa fábrica.</p>
+      </div>
+      <div class="prize-stack">
+        <div class="grand-block">
+          <span class="grand-tag ticket">Grande prêmio</span>
+          <div class="shadow">
+            <article class="gt grand ticket" aria-label="Grande prêmio: visita exclusiva à fantástica fábrica Inflow">
+              <div class="rule"></div>
+              <p class="offer">Inflow Sofá orgulhosamente te oferece</p>
+              <p class="title">Golden Ticket</p>
+              <div class="rule"></div>
+              <p class="won">Você ganhou</p>
+              <p class="what">Visita exclusiva à fantástica fábrica Inflow</p>
+              <div class="rule"></div>
+              <div class="foot">
+                <p class="desc"><b>O seu bilhete de acesso aos bastidores da excelência.</b>Veja de perto onde a tecnologia e o trabalho artesanal se unem para criar peças com design e conforto singulares.</p>
+                <div class="club"><img src="img/inflow-wordmark-preto.svg" alt="Inflow" width="72" height="51"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="paper-row">
+          <div class="shadow">
+            <article class="gt paper ticket" aria-label="Prêmio: kit 2 almofadas Inflow">
+              <div class="rule"></div>
+              <p class="offer">Inflow Sofá orgulhosamente te oferece</p>
+              <p class="title">Golden Ticket</p>
+              <div class="rule"></div>
+              <p class="won">Você ganhou</p>
+              <p class="what">Kit 2 almofadas Inflow</p>
+              <div class="rule"></div>
+            </article>
+          </div>
+          <div class="shadow">
+            <article class="gt paper ticket" aria-label="Prêmio: R$ 300 em produtos Inflow">
+              <div class="rule"></div>
+              <p class="offer">Inflow Sofá orgulhosamente te oferece</p>
+              <p class="title">Golden Ticket</p>
+              <div class="rule"></div>
+              <p class="won">Você ganhou</p>
+              <p class="what">R$ 300 em produtos Inflow</p>
+              <div class="rule"></div>
+            </article>
+          </div>
+          <div class="shadow">
+            <article class="gt paper ticket" aria-label="Prêmio: frete grátis na sua próxima compra">
+              <div class="rule"></div>
+              <p class="offer">Inflow Sofá orgulhosamente te oferece</p>
+              <p class="title">Golden Ticket</p>
+              <div class="rule"></div>
+              <p class="won">Você ganhou</p>
+              <p class="what">Frete grátis na sua próxima compra</p>
+              <div class="rule"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <p class="note">Os prêmios e a quantidade de tickets podem mudar ao longo da campanha. Consulte o regulamento.</p>
+    </div>
+  </section>
+
+  <section class="block" id="produtos" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" style="color: var(--brand)">Todos participam</p>
+        <h2 class="h2" id="products-title">Escolha o seu. O ticket pode vir junto.</h2>
+        <p class="lead">Todo produto da Inflow concorre. Cada pedido de dezembro pode trazer um Golden Ticket.</p>
+      </div>
+      <div class="rail">
+        <a class="product js-produto" href="https://www.inflowsofa.com.br">
+          <div class="photo"><img src="img/sofa-cama-flowin.jpg" alt="Sofá Cama Flowin em cotelê creme, aberto como cama" loading="lazy"><span class="ribbon">Frete grátis para Sul e Sudeste</span><span class="chance ticket">Concorre ao ticket</span><span class="reveal">Ver detalhes</span></div>
+          <div class="info"><h3>Sofá Cama Flowin</h3></div>
+        </a>
+        <a class="product js-produto" href="https://www.inflowsofa.com.br">
+          <div class="photo"><img src="img/sofa-modular.jpg" alt="Sofá Modular em cotelê creme" loading="lazy"><span class="ribbon">Frete grátis para Sul e Sudeste</span><span class="chance ticket">Concorre ao ticket</span><span class="reveal">Ver detalhes</span></div>
+          <div class="info"><h3>Sofá Modular</h3></div>
+        </a>
+        <a class="product js-produto" href="https://www.inflowsofa.com.br">
+          <div class="photo"><img src="img/poltrona-luna.jpg" alt="Poltrona Luna laranja com puff, num jardim" loading="lazy"><span class="ribbon">Frete grátis para Sul e Sudeste</span><span class="chance ticket">Concorre ao ticket</span><span class="reveal">Ver detalhes</span></div>
+          <div class="info"><h3>Poltrona Luna</h3></div>
+        </a>
+        <a class="product js-produto" href="https://www.inflowsofa.com.br">
+          <div class="photo"><img src="img/poltrona-liv.jpg" alt="Poltrona Liv em boucle marrom" loading="lazy"><span class="ribbon">Frete grátis para Sul e Sudeste</span><span class="chance ticket">Concorre ao ticket</span><span class="reveal">Ver detalhes</span></div>
+          <div class="info"><h3>Poltrona Liv</h3></div>
+        </a>
+      </div>
+      <div style="display:flex;justify-content:center"><a class="cta cta-brand js-loja" href="https://www.inflowsofa.com.br">Ver todos os produtos</a></div>
+    </div>
+  </section>
+
+  <section class="group dark" id="grupo" aria-labelledby="group-title">
+    <div class="prizes-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="group-copy">
+        <p class="eyebrow">Grupo Golden Ticket</p>
+        <h2 id="group-title">Fique por dentro da campanha</h2>
+        <p>Entre no nosso grupo para receber as novidades do Golden Ticket e as ofertas de Natal da inflow.</p>
+        <a class="cta cta-foil js-grupo" href="#grupo">Entrar no grupo</a>
+      </div>
+      <div class="group-art"><img src="img/golden-ticket.webp" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" style="color: var(--brand)">Tire suas dúvidas</p>
+        <h2 class="h2" id="faq-title">Perguntas sobre o Golden Ticket</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Preciso me cadastrar para participar?</summary><p>Não. Todo pedido feito em dezembro já concorre. Os tickets vão escondidos dentro das caixas.</p></details>
+        <details><summary>Quais produtos participam?</summary><p>Todos os produtos da inflow.</p></details>
+        <details><summary>Quantos tickets existem?</summary><p>Esse número é segredo. O próximo pode estar no seu pedido.</p></details>
+        <details><summary>Encontrei um Golden Ticket. E agora?</summary><p>Siga as orientações impressas no ticket para resgatar o seu prêmio.</p></details>
+        <details><summary>Até quando vai a campanha?</summary><p>A campanha Golden Ticket vai de 14 a 25 de dezembro de 2026.</p></details>
+        <details><summary>Onde está o regulamento?</summary><p>O regulamento completo será publicado nesta página em breve.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer dark">
+  <div class="wrap">
+    <img src="img/inflow-wordmark-branco.svg" alt="Inflow" width="88" height="62">
+    <p>Regulamento: em breve.<br>© 2026 <b>INFLOWSOFA</b>. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+// Links da campanha: troque aqui antes de publicar.
+const GRUPO_URL = "";   // link do grupo existente (ex.: convite do WhatsApp)
+const LOJA_URL = "https://www.inflowsofa.com.br";
+
+if (GRUPO_URL) document.querySelectorAll(".js-grupo").forEach((a) => { a.href = GRUPO_URL; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-produto, .js-loja").forEach((a) => { a.href = LOJA_URL; });
+
+// Contagem: 14/12/2026 00:00 até 25/12/2026 23:59:59, horário de Brasília (UTC−3).
+const START = Date.parse("2026-12-14T00:00:00-03:00");
+const END = Date.parse("2026-12-25T23:59:59-03:00");
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+function tick() {
+  const now = Date.now();
+  if (now > END) { $("cd-label").hidden = true; $("cd-units").hidden = true; $("cd-ended").hidden = false; return; }
+  const target = now < START ? START : END;
+  $("cd-label").textContent = now < START ? "A campanha começa em" : "A campanha termina em";
+  let s = Math.max(0, Math.floor((target - now) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const m = Math.floor(s / 60); s -= m * 60;
+  $("cd-d").textContent = pad(d); $("cd-h").textContent = pad(h); $("cd-m").textContent = pad(m); $("cd-s").textContent = pad(s);
+}
+tick();
+setInterval(tick, 1000);
+</script>
+
+</body></html>
