@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Inter:wght@300;400;500;600;700;800&family=Quicksand:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap">
 <style>
 /* Layout: Christmas night meets the Inflow storefront. Night sections (hero, prizes) carry the campaign:
    Santa photo, gold foil, and the ticket's own pinked edges and ruled lines as the recurring shape.
@@ -34,6 +34,7 @@
 
   --font-core: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-brand: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --font-prose: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --gutter: max(16px, min(56px, 4vw));
@@ -100,30 +101,53 @@ a { color: inherit; }
 .topbar p { margin: 0; font: 600 14px/1.3 var(--font-brand); }
 
 /* Hero */
-.hero { position: relative; background: var(--night); color: var(--on-dark); isolation: isolate; }
-.hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
-.hero-photo::after {
-  content: ""; position: absolute; inset: 0;
+/* Plaid hero, from the Christmas social pieces: red tartan ground, the photo in a white frame cut with
+   jagged scissors and tilted, thin sans over a big Didone serif, white type throughout. */
+.hero {
+  position: relative; color: var(--on-dark); isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(21, 16, 12, .55) 0%, rgba(21, 16, 12, 0) 22%),
-    linear-gradient(270deg, rgba(21, 16, 12, .94) 0%, rgba(21, 16, 12, .82) 30%, rgba(21, 16, 12, .2) 56%, rgba(21, 16, 12, 0) 70%),
-    linear-gradient(0deg, rgba(21, 16, 12, .7) 0%, rgba(21, 16, 12, 0) 26%);
+    radial-gradient(120% 90% at 50% 40%, rgba(30, 2, 2, 0) 30%, rgba(30, 2, 2, .55) 100%),
+    linear-gradient(rgba(36, 4, 4, .42), rgba(36, 4, 4, .42)),
+    url("img/xadrez-natal.webp") center / cover, #8a1410;
 }
-.nav .wrap { height: 88px; display: flex; align-items: center; gap: 24px; }
+.nav { background: transparent; }
+.nav .wrap { height: 80px; display: flex; align-items: center; gap: 24px; }
 .nav img { width: 84px; height: auto; }
 .nav nav { margin-left: auto; display: flex; align-items: center; gap: 33px; }
 .nav a.link { font: 500 15px/1 var(--font-core); color: var(--on-dark); text-decoration: none; }
 .nav a.link:hover { color: var(--gold-text); }
 .nav .cta { padding: 12px 22px; }
-.hero-body .wrap { min-height: clamp(560px, 50vw, 760px); display: flex; justify-content: flex-end; align-items: center; padding-block: 24px 72px; }
-.hero-copy { width: min(560px, 100%); display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
-.hero .eyebrow { color: var(--gold-text); }
-.hero h1 { margin: 0; font: 500 clamp(36px, 4.6vw, 64px)/1.02 var(--font-core); letter-spacing: -0.015em; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
-.hero h1 .foil-text { font-weight: 800; letter-spacing: -0.02em; text-shadow: none; }
-.hero .sub { margin: 0; font: 400 18px/27px var(--font-prose); color: var(--on-dark-muted); max-width: 44ch; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "head frame" "rest frame";
+  column-gap: clamp(40px, 5vw, 88px); row-gap: 28px; align-items: center;
+  padding-block: 24px clamp(56px, 6vw, 96px);
+}
+.hero-head { grid-area: head; align-self: end; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+.hero-rest { grid-area: rest; align-self: start; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.hero-stamp { --z: 6px; padding: 9px 18px 8px; font: 700 11px/1 var(--font-core); letter-spacing: 2.4px; text-transform: uppercase; }
+.hero h1 { margin: 0; display: flex; flex-direction: column; text-shadow: 0 2px 18px rgba(40, 4, 4, .35); }
+.hero h1 .thin { font: 300 clamp(26px, 2.9vw, 44px)/1.1 var(--font-core); letter-spacing: -0.01em; }
+.hero h1 .thin b { font-weight: 700; }
+.hero h1 .serif { margin-top: 2px; font: 500 clamp(54px, 6.6vw, 104px)/.92 var(--font-serif); letter-spacing: -0.01em; }
+.hero .sub { margin: 0; font: 400 17px/26px var(--font-prose); color: #fff; max-width: 44ch; text-shadow: 0 1px 10px rgba(40, 4, 4, .5); }
+.hero-call { margin: 0; font: 300 clamp(20px, 1.9vw, 27px)/1.12 var(--font-core); text-transform: uppercase; letter-spacing: -0.005em; }
+.hero-call b { font-weight: 700; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .cta-ghost-light { background: rgba(60, 6, 6, .35); }
+.hero-frame { grid-area: frame; margin: 0; justify-self: center; width: 100%; max-width: 640px; padding: 12px 24px 40px; position: relative; }
+/* Polaroid: plain white print with the deep bottom margin, tilted, lifted off the plaid by a layered shadow */
+.hero-frame .paper {
+  background: #f6f3ee; padding: 2.4% 2.4% 8%; transform: rotate(-3deg);
+  box-shadow: 0 1px 2px rgba(20, 0, 0, .25), 0 10px 20px rgba(20, 0, 0, .3), 0 30px 60px rgba(10, 0, 0, .45), 0 60px 110px rgba(10, 0, 0, .35);
+}
+.hero-frame .sheet { background: #1b1b1b; }.hero-frame img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
+/* Two more prints peeking out under the main one, as if from a pile of Christmas photos */
+.hero-frame .paper { position: relative; z-index: 2; }
+.hero-frame .back { position: absolute; inset: 12px 24px 40px; z-index: 1; overflow: hidden; box-shadow: 0 1px 2px rgba(20, 0, 0, .25), 0 14px 30px rgba(10, 0, 0, .4); }
+.hero-frame .back img { filter: brightness(.8) saturate(.9); }
+.hero-frame .back-1 { transform: rotate(6deg) translate(5%, -4%); }
+.hero-frame .back-2 { transform: rotate(-10deg) translate(-6%, 3%); }
 .countdown { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
 .countdown .label { margin: 0; font: 600 12px/1 var(--font-core); letter-spacing: 2.24px; text-transform: uppercase; color: var(--on-dark-muted); }
 .countdown .units { display: flex; gap: 6px; }
@@ -248,11 +272,6 @@ section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; f
   .paper-row .shadow:nth-child(2) .paper { transform: rotate(.8deg); }
 }
 @media (max-width: 900px) {
-  .hero-photo { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 10; }
-  .hero-photo img { object-position: 38% 50%; }
-  .hero-photo::after { background: linear-gradient(180deg, rgba(21, 16, 12, .6) 0%, rgba(21, 16, 12, 0) 30%, rgba(21, 16, 12, 0) 70%, var(--night) 100%); }
-  .nav { position: absolute; left: 0; right: 0; top: 0; }
-  .hero-body .wrap { min-height: 0; justify-content: flex-start; padding-block: 8px 56px; }
   .nav a.link { display: none; }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .step { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
@@ -270,7 +289,6 @@ section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; f
   .countdown .units { width: 100%; }
   .countdown .unit { min-width: 0; flex: 1; padding-inline: 8px; }
   .countdown .num { font-size: 24px; }
-  .hero-actions .cta { flex: 1 1 100%; }
   .benefits li { font-size: 12.5px; line-height: 1.4; padding: 12px; gap: 10px; min-height: 64px; }
   .benefits svg { width: 18px; height: 18px; }
   .step { grid-template-columns: minmax(0, 1fr); }
@@ -288,6 +306,28 @@ section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; f
   .paper-row .shadow .paper { transform: none; }
   .group .cta { width: 100%; }
 }
+/* Hero, stacked like the story piece: centred headline, framed photo, then the rest */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "frame" "rest"; row-gap: 36px; padding-block: 8px 56px; }
+  .hero-head, .hero-rest { align-items: center; text-align: center; }
+  .hero-frame { max-width: 560px; }
+  .hero .sub { max-width: 40ch; }
+  .hero-actions { justify-content: center; }
+  .countdown { align-items: center; }
+}
+@media (max-width: 560px) {
+  .hero-head { gap: 18px; }
+  .hero-stamp { font-size: 10px; letter-spacing: 2px; padding: 8px 14px 7px; }
+  .hero h1 .thin { font-size: clamp(22px, 6.6vw, 28px); }
+  .hero h1 .serif { font-size: clamp(46px, 14.5vw, 64px); }
+  .hero-frame { width: 94%; }
+  .hero-rest { gap: 20px; }
+  .hero .sub { font-size: 15.5px; line-height: 23px; }
+  .hero-call { font-size: 20px; }
+  .hero-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hero-actions .cta { padding: 15px 8px; letter-spacing: 1.4px; font-size: 11px; }
+  .countdown { width: 100%; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
   .marquee-track { animation: none; }
@@ -299,9 +339,6 @@ section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; f
 </div>
 
 <header class="hero dark" aria-labelledby="hero-title">
-  <div class="hero-photo">
-    <img src="img/papai-noel-ticket.webp" alt="Papai Noel segurando o Golden Ticket da Inflow ao lado de uma caixa da Inflow e da árvore de Natal" width="2000" height="1116">
-  </div>
   <div class="nav">
     <div class="wrap">
       <a href="https://www.inflowsofa.com.br" aria-label="Inflow, ir para a loja"><img src="img/inflow-wordmark-branco.svg" alt="Inflow" width="84" height="59"></a>
@@ -313,12 +350,19 @@ section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; f
       </nav>
     </div>
   </div>
-  <div class="hero-body">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">Inflow Sofá orgulhosamente te oferece</p>
-        <h1 id="hero-title">Tem <span class="foil-text">Golden Ticket</span> escondido nas caixas de dezembro.</h1>
-        <p class="sub">Compre seu sofá e concorra a uma surpresa direto na sua entrega. O grande prêmio é um dia na fantástica fábrica da inflow.</p>
+  <div class="hero-grid wrap">
+    <div class="hero-head">
+      <p class="hero-stamp ticket">Golden Ticket | 14 a 25 de dezembro</p>
+      <h1 id="hero-title"><span class="thin">Tem um <b>Golden Ticket</b></span> <span class="serif">na sua caixa</span></h1>
+    </div>
+    <figure class="hero-frame">
+      <div class="paper back back-2" aria-hidden="true"><div class="sheet"><img src="img/natal-montando-modular.jpg" alt=""></div></div>
+      <div class="paper back back-1" aria-hidden="true"><div class="sheet"><img src="img/natal-casal-caixa.jpg" alt=""></div></div>
+      <div class="paper"><div class="sheet"><img src="img/papai-noel-ticket.webp" alt="Papai Noel segurando o Golden Ticket da Inflow ao lado de uma caixa da Inflow e da árvore de Natal" width="2000" height="1116"></div></div>
+    </figure>
+    <div class="hero-rest">
+        <p class="sub">Compre qualquer produto Inflow durante a campanha e seu pedido pode chegar com um prêmio escondido na caixa. O maior deles é uma visita à fantástica fábrica da Inflow.</p>
+        <p class="hero-call">Compre e <b>concorra até<br>25 de dezembro</b></p>
         <div class="hero-actions">
           <a class="cta cta-foil" href="#produtos">Quero concorrer</a>
           <a class="cta cta-ghost-light" href="#como-funciona">Como funciona</a>
@@ -333,7 +377,6 @@ section.block > .wrap { padding-block: clamp(72px, 8vw, 120px); display: flex; f
           </div>
           <p class="ended" id="cd-ended" hidden>A campanha Golden Ticket terminou. Obrigado por participar!</p>
         </div>
-      </div>
     </div>
   </div>
 </header>
